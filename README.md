@@ -1,0 +1,64 @@
+# open-transit-tools
+
+Small, dependency-free Python scripts for cleaning and checking **GTFS** transit
+feeds — written against Hyderabad's open feeds (TGSRTC bus, Hyderabad Metro, MMTS),
+but the logic is generic GTFS.
+
+Standard library only. No pip install. Python 3.9+.
+
+## Why
+
+Government GTFS exports are often technically valid but hard to use:
+
+- **Over-split routes** — one `route_id` per stop pattern and direction, so a single
+  bus number like `10H` shows up as 8 separate routes, every trip `direction_id=0`,
+  no `trip_headsign`. A trip planner can't tell the two directions apart or label them.
+- **No pre-computed interchanges** between bus, metro and suburban-rail feeds, which
+  are published separately with their own stop IDs.
+
+These scripts fix the first and build the second, without touching the underlying
+timetable data (stops, stop_times, shapes are copied byte-for-byte).
+
+## Scripts
+
+| Script | Does | Usage |
+|---|---|---|
+| `regroup_gtfs.py` | Merge per-pattern routes into **one route per route number**; set `direction_id` from trip geometry; add `trip_headsign` from the last stop. Stops/stop_times/shapes unchanged. | `python3 regroup_gtfs.py official.zip merged.zip` |
+| `build_transfers.py` | Find **walkable interchanges** (≤400 m straight line) across bus/metro/MMTS feeds → GTFS `transfers.txt`-style CSV, one row per direction, with distance. Metro entrances used as the walk target when present. | `python3 build_transfers.py bus.zip metro.zip mmts.zip transfers.csv` |
+| `gtfs_check.py` | Quick **quality report**: missing optional files, bad/out-of-area coordinates, duplicate stop coords, routes with 0 trips, trips missing headsign/shape, stop_times without arrival_time, Telugu (non-ASCII) names. | `unzip feed.zip -d feed && python3 gtfs_check.py feed` |
+
+Each non-trivial script carries inline `assert` self-checks that run on import, so a
+broken edit fails loudly. Run any one directly to execute them.
+
+## Known limits (read before trusting output)
+
+- `regroup_gtfs.py` direction test is a straight-line dot product on end stops; pure
+  **loop routes** (first stop == last stop) all land in `direction_id=0`. Use shape
+  geometry if loop direction matters.
+- `build_transfers.py` distances are **straight-line** with flat station penalties, not
+  surveyed door-to-platform walks. Route over OpenStreetMap footpaths for real accuracy.
+- `gtfs_check.py` uses a crude lat/lon bounding box for "in Hyderabad", not a real boundary.
+
+## Data and licensing — important
+
+**This repository contains code only. It redistributes no transit data.**
+
+Bring your own feed from the official source:
+
+- **TGSRTC bus GTFS** — request at <https://www.tgsrtc.telangana.gov.in/open-data>
+  (emailed link). Terms: **non-commercial use**, attribution required
+  (`Contains data provided by Telangana State Road Transport Corporation (TGSRTC).`),
+  no implied endorsement, and you must not modify it so it becomes inaccurate.
+- **Hyderabad Metro GTFS** — <https://hmrl.co.in/open-data/>
+- **MMTS GTFS** — <https://forms.gle/wyAsszAVSGyS7CE36> (feed is stale as of 2026-12)
+
+Because the TGSRTC feed is non-commercial-licensed, the **output** of `regroup_gtfs.py`
+inherits those terms — it is a derivative. Don't publish the merged feed into a commons
+that commercial consumers use (e.g. the Mobility Database, OpenStreetMap) unless the
+provider relicenses to an open licence. Running these tools on your own copy, for your
+own non-commercial use, is fine.
+
+## Licence
+
+Code: **Apache-2.0** (see `LICENSE`). The transit data you feed in is governed by its
+own provider's terms, not this licence.

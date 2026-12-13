@@ -1,0 +1,8 @@
+# never commit transit feed data — code only, no redistribution
+*.zip
+*.pdf
+*.csv
+*.json
+feed/
+__pycache__/
+*.pyc
