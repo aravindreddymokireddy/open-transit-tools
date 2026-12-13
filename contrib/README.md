@@ -21,6 +21,7 @@ One station survey closes the first three. Do the node merges in
 | File | What |
 |---|---|
 | [`mdb-3361-license-fix.md`](mdb-3361-license-fix.md) | One-line metadata fix to source mdb-3361 (wrong licence URL). PR against `MobilityData/mobility-database-catalogs`. |
+| [`mdb-metro-mmts-fixes.md`](mdb-metro-mmts-fixes.md) | Fixes to the existing metro (mdb-2457) & MMTS (mdb-921) entries: wrong state (Andhra Pradesh→Telangana), null bbox, bad licence URLs, wrong redirect. Clean-now vs gated split. |
 
 ## Licence question (blocks the rest)
 

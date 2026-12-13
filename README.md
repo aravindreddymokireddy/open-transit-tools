@@ -94,6 +94,7 @@ never feed-derived) and one station survey closes all three:
 | `contrib/osm-metro-ref-codes.md` | 57-station GTFS `stop_id` concordance + how to add OSM `ref` from signage. |
 | `contrib/osm-data-fixes.md` | Exact fixes: MMTS route-name typo + duplicate metro station nodes (with element ids). |
 | `contrib/mdb-3361-license-fix.md` | The Mobility Database metadata fix (PR against MobilityData/mobility-database-catalogs). |
+| `contrib/mdb-metro-mmts-fixes.md` | Fixes to the existing metro (mdb-2457) & MMTS (mdb-921) Mobility Database entries. |
 | `contrib/license-clarification.md` | The TGSRTC non-commercial-vs-GODL-India licence question (see below). |
 
 Bus route relations and registry entries are **parked on the licence
