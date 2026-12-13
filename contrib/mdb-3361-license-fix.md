@@ -69,5 +69,8 @@ needs a stable `direct_download` URL. So this is only actionable once a stable p
 URL for the Sept edition exists (e.g. a refreshed opencity.in mirror). Worth mentioning
 to MobilityData / opencity, not worth blocking the licence fix on.
 
-Do **not** submit the regrouped/merged feed here — it's a modification of
-non-commercial-licensed data (see `../README.md` → *Data and licensing*).
+Do **not** submit the regrouped/merged feed here yet — its licence is unresolved
+(the publisher states both non-commercial *and* GODL-India; see `../README.md` →
+*Data and licensing* and `license-clarification.md`). Once the publisher confirms
+GODL-India, the merged feed becomes commons-eligible and can be contributed with the
+GODL-India licence URL plus the TGSRTC attribution line.

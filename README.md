@@ -46,17 +46,26 @@ broken edit fails loudly. Run any one directly to execute them.
 Bring your own feed from the official source:
 
 - **TGSRTC bus GTFS** — request at <https://www.tgsrtc.telangana.gov.in/open-data>
-  (emailed link). Terms: **non-commercial use**, attribution required
+  (emailed link). Attribution required
   (`Contains data provided by Telangana State Road Transport Corporation (TGSRTC).`),
   no implied endorsement, and you must not modify it so it becomes inaccurate.
 - **Hyderabad Metro GTFS** — <https://hmrl.co.in/open-data/>
 - **MMTS GTFS** — <https://forms.gle/wyAsszAVSGyS7CE36> (feed is stale as of 2026-12)
 
-Because the TGSRTC feed is non-commercial-licensed, the **output** of `regroup_gtfs.py`
-inherits those terms — it is a derivative. Don't publish the merged feed into a commons
-that commercial consumers use (e.g. the Mobility Database, OpenStreetMap) unless the
-provider relicenses to an open licence. Running these tools on your own copy, for your
-own non-commercial use, is fine.
+**The TGSRTC bus licence is ambiguous — the publisher states two conflicting things:**
+
+- The **Terms of Use** attached to the feed (via the form above) say the data is for
+  *"non-commercial applications."*
+- The **Telangana Open Data Portal** (`data.telangana.gov.in`) tags the *same* dataset as
+  **GODL-India** (Government Open Data License – India), which *permits commercial use*
+  with attribution.
+
+Until the publisher reconciles this, treat the feed conservatively (attribution always;
+non-commercial unless you have confirmation GODL-India governs). The **output** of
+`regroup_gtfs.py` is a derivative and inherits whatever terms govern the input. Don't push
+the merged feed into a commons consumed commercially (Mobility Database, OpenStreetMap)
+until the licence is clarified. Running these tools on your own copy is fine either way.
+See `contrib/license-clarification.md`.
 
 ## Licence
 
