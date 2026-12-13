@@ -30,6 +30,20 @@ timetable data (stops, stop_times, shapes are copied byte-for-byte).
 Each non-trivial script carries inline `assert` self-checks that run on import, so a
 broken edit fails loudly. Run any one directly to execute them.
 
+## Try it on the sample
+
+Synthetic sample feeds ship in `sample/` — **invented data, no real transit data** — shaped
+like the real feeds (over-split bus routes, station/entrance metro rows, nearby MMTS stops),
+so all three tools run straight after clone:
+
+```sh
+unzip sample/bus.zip -d /tmp/bus && python3 gtfs_check.py /tmp/bus
+python3 regroup_gtfs.py sample/bus.zip /tmp/merged.zip
+python3 build_transfers.py sample/bus.zip sample/metro.zip sample/mmts.zip /tmp/transfers.csv
+```
+
+Regenerate the sample any time with `python3 sample/make_sample.py`.
+
 ## Known limits (read before trusting output)
 
 - `regroup_gtfs.py` direction test is a straight-line dot product on end stops; pure
