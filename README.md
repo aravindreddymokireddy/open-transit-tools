@@ -81,6 +81,24 @@ the merged feed into a commons consumed commercially (Mobility Database, OpenStr
 until the licence is clarified. Running these tools on your own copy is fine either way.
 See `contrib/license-clarification.md`.
 
+## Open-transit commons — worklists
+
+`contrib/` carries guides for improving Hyderabad's open transit data upstream
+(not in this repo). The OSM worklists are **license-clean** (survey/imagery,
+never feed-derived) and one station survey closes all three:
+
+| File | What |
+|---|---|
+| `contrib/osm-metro-entrances.md` | Add missing metro entrance nodes — 66 of 69 stations have none. The biggest unblocked gap. |
+| `contrib/osm-metro-platforms.md` | Map metro platforms (2 in all of OSM) + the `stop_area` wiring routers need. |
+| `contrib/osm-metro-ref-codes.md` | 57-station GTFS `stop_id` concordance + how to add OSM `ref` from signage. |
+| `contrib/mdb-3361-license-fix.md` | The Mobility Database metadata fix (PR against MobilityData/mobility-database-catalogs). |
+| `contrib/license-clarification.md` | The TGSRTC non-commercial-vs-GODL-India licence question (see below). |
+
+Bus route relations and registry entries are **parked on the licence
+clarification** — don't import feed-derived geometry into OSM/Mobility Database
+until it resolves.
+
 ## Licence
 
 Code: **Apache-2.0** (see `LICENSE`). The transit data you feed in is governed by its
