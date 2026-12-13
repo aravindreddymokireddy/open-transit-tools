@@ -92,6 +92,7 @@ never feed-derived) and one station survey closes all three:
 | `contrib/osm-metro-entrances.md` | Add missing metro entrance nodes — 66 of 69 stations have none. The biggest unblocked gap. |
 | `contrib/osm-metro-platforms.md` | Map metro platforms (2 in all of OSM) + the `stop_area` wiring routers need. |
 | `contrib/osm-metro-ref-codes.md` | 57-station GTFS `stop_id` concordance + how to add OSM `ref` from signage. |
+| `contrib/osm-data-fixes.md` | Exact fixes: MMTS route-name typo + duplicate metro station nodes (with element ids). |
 | `contrib/mdb-3361-license-fix.md` | The Mobility Database metadata fix (PR against MobilityData/mobility-database-catalogs). |
 | `contrib/license-clarification.md` | The TGSRTC non-commercial-vs-GODL-India licence question (see below). |
 
